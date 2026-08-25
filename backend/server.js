@@ -134,7 +134,7 @@ app.post('/api/chat', async (req, res) => {
                 { role: "system", content: systemPrompt },
                 { role: "user", content: message }
             ],
-            model: "llama-3.3-70b-versatile",
+            model: "openai/gpt-oss-20b",
             temperature: 0.7,
             max_tokens: 150,
         });
@@ -178,7 +178,7 @@ app.post('/api/analyze-resume', upload.single('resume'), async (req, res) => {
 
         const chatCompletion = await groq.chat.completions.create({
             messages: [{ role: "user", content: prompt }],
-            model: "llama-3.3-70b-versatile",
+            model: "openai/gpt-oss-20b",
             temperature: 0.1, // low temp for JSON format stability
             response_format: { type: "json_object" },
         });
@@ -215,7 +215,7 @@ app.post('/api/recommend-skills', async (req, res) => {
 
         const chatCompletion = await groq.chat.completions.create({
             messages: [{ role: "user", content: prompt }],
-            model: "llama-3.3-70b-versatile",
+            model: "openai/gpt-oss-20b",
             temperature: 0.6,
             response_format: { type: "json_object" },
         });
