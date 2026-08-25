@@ -353,7 +353,19 @@ document.addEventListener('DOMContentLoaded', () => {
             chatbotBody.scrollTop = chatbotBody.scrollHeight;
         };
 
-        recognition.onerror = function () { voiceBtn.classList.remove('voice-pulsing'); };
+        recognition.onerror = function (event) { 
+            voiceBtn.classList.remove('voice-pulsing'); 
+            console.error("Speech Recognition Error:", event.error);
+            
+            // Show error in chatbot window so the user can see it
+            chatbotWindow.classList.remove('hidden');
+            const errorBubble = document.createElement('div');
+            errorBubble.className = 'bot-message bubble';
+            errorBubble.textContent = `🎤 Mic Error: ${event.error}`;
+            errorBubble.style.color = 'red';
+            chatbotBody.appendChild(errorBubble);
+            chatbotBody.scrollTop = chatbotBody.scrollHeight;
+        };
 
         voiceBtn.addEventListener('click', () => {
             window.speechSynthesis.cancel(); // Stop anything currently speaking
