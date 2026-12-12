@@ -1,0 +1,5 @@
+
+User-agent: *
+Allow: /
+
+Sitemap: https://portfolio-fawn-two-e2hj2d26ps.vercel.app/sitemap.xml
